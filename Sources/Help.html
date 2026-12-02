@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Android Finder Help</title>
+<style>body{font:16px/1.6 system-ui;max-width:680px;margin:60px auto;padding:24px;color-scheme:light dark}h1{font-size:32px}code{font-size:14px}</style>
+<h1>Android Finder</h1>
+<p>Connect an Android phone with a USB data cable, unlock it, and select <b>Connect to Finder</b>. The phone appears as a mounted volume. Open, copy, create, and rename files using Finder.</p>
+<h2>First connection</h2>
+<ol><li>On the phone, enable Developer options by tapping Build number seven times in Settings → About phone. On Xiaomi phones, tap OS version.</li><li>Enable USB debugging in Developer options.</li><li>Connect your cable and approve this Mac’s debugging authorization on the phone.</li></ol>
+<h2>Ejecting</h2><p>Finish copying and close any open phone files. Click Eject in the app or Finder before disconnecting. Keep Android Finder running while the phone volume is mounted; closing its window leaves the menu-bar app running.</p>
+<h2>What is available</h2><p>The volume exposes shared internal storage, such as Download, DCIM, Pictures, and Documents. Protected Android folders remain subject to the phone’s permissions. USB debugging is required; this build does not use MTP.</p>
+<p>Changes in Finder are made on the phone. Finder may create its usual metadata files. Copy a file to the Mac before working on it in an app that requires local storage.</p>
+<h2>How it works</h2><p>The app bundles Android Debug Bridge and bridges authorized file transfers to macOS’s built-in WebDAV client. The bridge listens only on 127.0.0.1 and uses an unpredictable per-session URL. It does not expose a network share to other computers or upload files to a service.</p>
+<h2>Troubleshooting</h2><p>Reconnect the cable, unlock the phone, and click Refresh. “Unauthorized” means the authorization dialog still needs approval on the phone. If a volume is busy, finish transfers and close open files before ejecting.</p>
+<p>Mount folders live in <code>~/Android Devices</code>. Logs live in <code>~/Library/Logs/Android Finder/bridge.log</code>. This local build requires macOS 14 or newer on Apple Silicon and <code>/usr/bin/python3</code> from Xcode Command Line Tools. It is locally signed, not notarized for distribution.</p>
+</html>
