@@ -45,7 +45,8 @@ jobs:
       - name: Verify signature and Apple Silicon executable
         run: |
           codesign --verify --deep --strict --verbose=2 'build/Android Finder.app'
-          lipo -verify_arch arm64 'build/Android Finder.app/Contents/MacOS/AndroidFinder'
+          lipo 'build/Android Finder.app/Contents/MacOS/AndroidFinder' -verify_arch arm64
+          lipo 'build/Android Finder.app/Contents/Resources/adb' -verify_arch arm64
           test -x 'build/Android Finder.app/Contents/Resources/adb'
           test -s 'build/Android Finder.app/Contents/Resources/Android-platform-tools-NOTICE.txt'
 
