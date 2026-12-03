@@ -10,12 +10,16 @@ cp Sources/Help.html "$app/Contents/Resources/Help.html"
 xcrun swift Sources/MakeIcon.swift build/AppIcon.iconset
 iconutil -c icns build/AppIcon.iconset -o "$app/Contents/Resources/AppIcon.icns"
 python3 - "$app" <<'PY'
-import plistlib,sys,shutil
+import os,plistlib,re,sys,shutil
 from pathlib import Path
 app=Path(sys.argv[1])
+version=os.environ.get('APP_VERSION','1.0.0').removeprefix('v')
+if not re.fullmatch(r'\d+\.\d+\.\d+',version):
+    raise ValueError('APP_VERSION must be a version such as 1.0.0 or v1.0.0')
 info={'CFBundleExecutable':'AndroidFinder','CFBundleIdentifier':'io.github.Zellias.AndroidFinder',
       'CFBundleName':'Android Finder','CFBundleDisplayName':'Android Finder',
-      'CFBundlePackageType':'APPL','CFBundleShortVersionString':'1.0','CFBundleVersion':'1',
+      'CFBundlePackageType':'APPL','CFBundleShortVersionString':version,
+      'CFBundleVersion':os.environ.get('BUILD_NUMBER','1'),
       'CFBundleIconFile':'AppIcon',
       'LSMinimumSystemVersion':'14.0','NSHighResolutionCapable':True,
       'NSAppTransportSecurity':{'NSAllowsLocalNetworking':True}}

@@ -11,7 +11,7 @@
 
 *Actual app window with the connection guide expanded. No phone files or device identifiers are shown.*
 
-[Download a build](#download-a-github-actions-build) · [Build the app](#build-and-install) · [Connect a phone](#connect-your-android-phone) · [Troubleshooting](#troubleshooting) · [Report an issue](https://github.com/Zellias/android-finder/issues)
+[Download the app](#download-the-latest-release) · [Build the app](#build-and-install) · [Connect a phone](#connect-your-android-phone) · [Troubleshooting](#troubleshooting) · [Report an issue](https://github.com/Zellias/android-finder/issues)
 
 ## What you can do
 
@@ -36,7 +36,13 @@ Files stay on the phone until you copy them elsewhere. Finder changes affect the
 
 The app is ad-hoc signed; a notarized download is not currently provided. The Python bridge uses the standard library, and builds bundle ADB and its third-party notices. Running the app still requires `/usr/bin/python3` from Xcode Command Line Tools on your Mac.
 
-## Download a GitHub Actions build
+## Download the latest release
+
+Download **AndroidFinder-macos-arm64.zip** from [GitHub Releases](https://github.com/Zellias/android-finder/releases/latest), unzip it, and copy **Android Finder.app** to Applications. The matching `.sha256` file is attached to the same release.
+
+Version tags such as `v1.0.0` trigger a build and publish a GitHub Release only after the app and packaged ZIP pass verification. The tag version is written into the app’s bundle metadata. Release assets remain available beyond the Actions artifact retention period.
+
+## Download a development build
 
 1. Open [Build macOS app in Actions](https://github.com/Zellias/android-finder/actions/workflows/build-macos.yml) and select a successful run on `main`.
 2. Download the **AndroidFinder-macos-arm64** artifact at the bottom of the run page. GitHub requires you to sign in to download artifacts.
@@ -48,7 +54,7 @@ The artifact includes a SHA-256 checksum. In the extracted artifact directory, v
 shasum -a 256 -c AndroidFinder-macos-arm64.zip.sha256
 ```
 
-Builds run on pushes to `main`, pull requests, and manual **Run workflow** requests. Each run checks source syntax, builds the Apple Silicon app, verifies its signature and architecture, and uploads a ZIP that preserves the app’s executable permissions. Artifacts are retained for 14 days. The physical-phone integration test runs separately on a Mac with a connected Android device.
+Builds run on pushes to `main`, version tags, pull requests, and manual **Run workflow** requests. Each run checks source syntax, builds the Apple Silicon app, verifies its signature and architecture, and uploads a ZIP that preserves the app’s executable permissions. Development artifacts are retained for 14 days. The physical-phone integration test runs separately on a Mac with a connected Android device.
 
 ## Build and install
 
