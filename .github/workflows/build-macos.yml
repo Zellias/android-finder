@@ -1,0 +1,67 @@
+name: Build macOS app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Apple Silicon app
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Android Platform-Tools
+        run: |
+          if ! command -v adb >/dev/null 2>&1; then
+            brew install --cask android-platform-tools
+          fi
+          adb version
+
+      - name: Check source syntax
+        run: |
+          zsh -n build.sh
+          /usr/bin/python3 -m py_compile Sources/bridge.py tests/integration.py
+
+      - name: Build app
+        run: ./build.sh
+
+      - name: Verify signature and Apple Silicon executable
+        run: |
+          codesign --verify --deep --strict --verbose=2 'build/Android Finder.app'
+          lipo -verify_arch arm64 'build/Android Finder.app/Contents/MacOS/AndroidFinder'
+          test -x 'build/Android Finder.app/Contents/Resources/adb'
+          test -s 'build/Android Finder.app/Contents/Resources/Android-platform-tools-NOTICE.txt'
+
+      - name: Package app and checksum
+        working-directory: build
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent 'Android Finder.app' AndroidFinder-macos-arm64.zip
+          shasum -a 256 AndroidFinder-macos-arm64.zip > AndroidFinder-macos-arm64.zip.sha256
+
+      - name: Upload app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: AndroidFinder-macos-arm64
+          path: |
+            build/AndroidFinder-macos-arm64.zip
+            build/AndroidFinder-macos-arm64.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

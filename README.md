@@ -5,12 +5,13 @@
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-007AFF)](#requirements)
 [![Apple Silicon](https://img.shields.io/badge/Mac-Apple%20Silicon-333333)](#requirements)
 [![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-F05138)](Sources/AndroidFinder.swift)
+[![Build macOS app](https://github.com/Zellias/android-finder/actions/workflows/build-macos.yml/badge.svg)](https://github.com/Zellias/android-finder/actions/workflows/build-macos.yml)
 
 ![Android Finder on macOS showing USB debugging setup instructions for connecting an Android phone](docs/images/usb-debugging-setup.png)
 
 *Actual app window with the connection guide expanded. No phone files or device identifiers are shown.*
 
-[Build the app](#build-and-install) · [Connect a phone](#connect-your-android-phone) · [Troubleshooting](#troubleshooting) · [Report an issue](https://github.com/Zellias/android-finder/issues)
+[Download a build](#download-a-github-actions-build) · [Build the app](#build-and-install) · [Connect a phone](#connect-your-android-phone) · [Troubleshooting](#troubleshooting) · [Report an issue](https://github.com/Zellias/android-finder/issues)
 
 ## What you can do
 
@@ -33,7 +34,21 @@ Files stay on the phone until you copy them elsewhere. Finder changes affect the
 | ADB features | Device support for `stat_v2` and `ls_v2` |
 | Connection | USB data cable |
 
-This is a source-build project. The app is locally ad-hoc signed; a notarized download is not currently provided. The Python bridge uses the standard library, and the build bundles your installed ADB binary and its third-party notices.
+The app is ad-hoc signed; a notarized download is not currently provided. The Python bridge uses the standard library, and builds bundle ADB and its third-party notices. Running the app still requires `/usr/bin/python3` from Xcode Command Line Tools on your Mac.
+
+## Download a GitHub Actions build
+
+1. Open [Build macOS app in Actions](https://github.com/Zellias/android-finder/actions/workflows/build-macos.yml) and select a successful run on `main`.
+2. Download the **AndroidFinder-macos-arm64** artifact at the bottom of the run page. GitHub requires you to sign in to download artifacts.
+3. Extract the artifact, then unzip `AndroidFinder-macos-arm64.zip` and copy **Android Finder.app** to Applications.
+
+The artifact includes a SHA-256 checksum. In the extracted artifact directory, verify it with:
+
+```sh
+shasum -a 256 -c AndroidFinder-macos-arm64.zip.sha256
+```
+
+Builds run on pushes to `main`, pull requests, and manual **Run workflow** requests. Each run checks source syntax, builds the Apple Silicon app, verifies its signature and architecture, and uploads a ZIP that preserves the app’s executable permissions. Artifacts are retained for 14 days. The physical-phone integration test runs separately on a Mac with a connected Android device.
 
 ## Build and install
 
